@@ -24,6 +24,10 @@ create table if not exists public.claim_updates (
 alter table public.claims enable row level security;
 alter table public.claim_updates enable row level security;
 
+-- Re-runnable policy setup: remove existing versions before recreating.
+drop policy if exists "Clients read their own claims" on public.claims;
+drop policy if exists "Clients read updates for their claims" on public.claim_updates;
+
 -- Clients can only read claims assigned to their authenticated account.
 create policy "Clients read their own claims"
 on public.claims for select to authenticated
